@@ -1,0 +1,109 @@
+{
+  "name": "quotation-manager",
+  "version": "1.0.0",
+  "description": "报价管理系统 - 单价表与结算清单管理",
+  "main": "electron/main.js",
+  "scripts": {
+    "build": "pnpm vite build",
+    "dev": "pnpm vite",
+    "preinstall": "npx only-allow pnpm",
+    "lint": "eslint",
+    "lint:build": "eslint . --quiet",
+    "start": "pnpm vite preview",
+    "ts-check": "tsc -p tsconfig.json",
+    "validate": "pnpm run --parallel '/^(ts-check|lint:build)$/'",
+    "electron:dev": "concurrently \"pnpm vite\" \"wait-on http://localhost:5000 && cross-env ELECTRON_DEV=true electron .\"",
+    "electron:build": "pnpm vite build && electron-builder",
+    "electron:build:win": "pnpm vite build && electron-builder --win",
+    "electron:build:mac": "pnpm vite build && electron-builder --mac",
+    "electron:build:linux": "pnpm vite build && electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.quotation.manager",
+    "productName": "报价管理系统",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "public/icon.icns"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "public/icon.png"
+    }
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.2",
+    "@supabase/supabase-js": "2.95.3",
+    "antd": "^6.5.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.1",
+    "uuid": "^14.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/uuid": "^11.0.0",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^10.0.3",
+    "coze-coding-dev-sdk": "^0.7.24",
+    "cross-env": "^10.1.0",
+    "electron": "^43.0.0",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.24.2",
+    "eslint": "^9",
+    "eslint-plugin-import": "^2.32.0",
+    "only-allow": "^1.2.2",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8",
+    "vite": "^7.2.4",
+    "wait-on": "^9.0.10"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "esbuild": "^0.27.2",
+      "is-generator-function": "1.0.10"
+    }
+  }
+}
